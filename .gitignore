@@ -1,0 +1,25 @@
+﻿# .NET build files
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# Environment and secrets
+.env
+.env.*
+**/appsettings.Development.json
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+
+# Operating system
+Thumbs.db
+.DS_Store
