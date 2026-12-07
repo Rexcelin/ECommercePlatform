@@ -1,0 +1,28 @@
+
+<section class="home">
+
+  <h1>{{ welcomeMessage }}</h1>
+
+  <p>{{ description }}</p>
+
+  <div class="features">
+    @for (feature of features; track feature) {
+      <div class="feature-card">
+        {{ feature }}
+      </div>
+    }
+  </div>
+
+  <button type="button">
+    Explore Products
+  </button>
+
+  <section class="connection">
+    <h2>System Connectivity</h2>
+
+    <p>Backend API: {{ apiStatus() }}</p>
+
+    <p>SQL Server: {{ databaseStatus() }}</p>
+  </section>
+
+</section>

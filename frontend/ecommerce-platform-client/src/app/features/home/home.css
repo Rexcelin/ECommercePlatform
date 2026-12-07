@@ -1,0 +1,56 @@
+.home {
+  text-align: center;
+  padding: 90px 20px;
+  min-height: 400px;
+}
+
+.home h1 {
+  color: #183b56;
+  font-size: 36px;
+}
+
+.home p {
+  color: #666;
+  font-size: 18px;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 35px 0;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  background: #e8eef3;
+  padding: 20px 30px;
+  border-radius: 8px;
+  color: #183b56;
+  font-weight: 600;
+}
+
+.home button {
+  padding: 12px 25px;
+  background: #183b56;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.connection {
+  margin: 40px auto 0;
+  padding: 20px;
+  max-width: 450px;
+  background: #e8eef3;
+  border-radius: 8px;
+}
+
+.connection h2 {
+  color: #183b56;
+}
+
+.connection p {
+  color: #333;
+}
