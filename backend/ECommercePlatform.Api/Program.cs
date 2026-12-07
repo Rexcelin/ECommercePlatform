@@ -1,29 +1,22 @@
-
-using ECommercePlatform.Api.Features.Categories;
 using ECommercePlatform.Api.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Controllers
+// 1. Register controllers
 builder.Services.AddControllers();
 
-// Built-in .NET 10 OpenAPI support
-builder.Services.AddOpenApi();
-
-// Database connection
-var connectionString = builder.Configuration
-    .GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException(
-        "Database connection string is missing.");
+// 2. Configure SQL Server database
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// Category service
-builder.Services.AddScoped<ICategoryService, CategoryService>();
+// 3. Configure Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
-// CORS for Angular
+// 4. Configure CORS for Angular
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AngularClient", policy =>
@@ -34,20 +27,32 @@ builder.Services.AddCors(options =>
     });
 });
 
+// 5. Register authorization services
+builder.Services.AddAuthorization();
+
 var app = builder.Build();
 
-// OpenAPI document
+// 6. Enable Swagger only in Development
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+
+    app.UseSwaggerUI();
 }
 
+// 7. Configure middleware
 app.UseHttpsRedirection();
 
 app.UseCors("AngularClient");
 
+app.UseAuthorization();
+
+// 8. Map controller endpoints
 app.MapControllers();
 
 app.Run();
 
-public partial class Program { }
+// Allows the API to be referenced by integration tests
+public partial class Program
+{
+}
