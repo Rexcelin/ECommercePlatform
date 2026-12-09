@@ -1,0 +1,121 @@
+:host {
+  display: block;
+}
+
+.admin-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 38px 24px 64px;
+  color: #183b56;
+}
+
+h1 {
+  margin: 18px 0 24px;
+}
+
+.back-link {
+  color: #385e78;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+  padding: 26px;
+  border: 1px solid #dfe6ec;
+  border-radius: 8px;
+}
+
+label {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+input[type='text'],
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #aebdca;
+  border-radius: 5px;
+  color: #183b56;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #f0a500;
+  outline-offset: 1px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.checkbox-label input {
+  width: 17px;
+  height: 17px;
+}
+
+.field-error {
+  margin: -4px 0 4px;
+  color: #8d2922;
+  font-size: 0.9rem;
+}
+
+.notice {
+  padding: 12px 16px;
+  border-radius: 5px;
+}
+
+.error {
+  background: #fff0ef;
+  color: #8d2922;
+}
+
+.state {
+  padding: 40px;
+  color: #607181;
+  text-align: center;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.button {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 5px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.primary {
+  background: #183b56;
+  color: white;
+}
+
+.secondary {
+  background: #e8eef3;
+  color: #183b56;
+}
+
+@media (max-width: 520px) {
+  form {
+    padding: 18px;
+  }
+}

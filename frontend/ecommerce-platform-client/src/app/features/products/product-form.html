@@ -1,0 +1,72 @@
+<section class="admin-page">
+  <a class="back-link" routerLink="/admin/products">← Back to products</a>
+  <h1>{{ productId() === null ? 'Add product' : 'Edit product' }}</h1>
+
+  @if (error(); as message) {
+    <p class="notice error" role="alert">{{ message }}</p>
+  }
+  @if (categoryError(); as message) {
+    <p class="notice error" role="alert">
+      {{ message }}
+      <a routerLink="/admin/categories">Manage categories</a>
+    </p>
+  }
+
+  @if (loading()) {
+    <p class="state" role="status">Loading product…</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <label for="product-name">Product name <span aria-hidden="true">*</span></label>
+      <input id="product-name" type="text" formControlName="productName" maxlength="150" required />
+      @if (form.controls.productName.touched && form.controls.productName.hasError('required')) {
+        <p class="field-error">Product name is required.</p>
+      } @else if (form.controls.productName.touched && form.controls.productName.hasError('pattern')) {
+        <p class="field-error">Product name cannot contain only spaces.</p>
+      } @else if (form.controls.productName.touched && form.controls.productName.hasError('maxlength')) {
+        <p class="field-error">Product name must be 150 characters or fewer.</p>
+      }
+
+      <label for="product-description">Description</label>
+      <textarea id="product-description" formControlName="description" rows="4" maxlength="500"></textarea>
+      @if (form.controls.description.touched && form.controls.description.hasError('maxlength')) {
+        <p class="field-error">Description must be 500 characters or fewer.</p>
+      }
+
+      <label for="product-price">Price <span aria-hidden="true">*</span></label>
+      <input id="product-price" type="number" formControlName="price" min="0.01" step="0.01" required />
+      @if (form.controls.price.touched && form.controls.price.hasError('required')) {
+        <p class="field-error">Price is required.</p>
+      } @else if (form.controls.price.touched && form.controls.price.hasError('min')) {
+        <p class="field-error">Price must be greater than zero.</p>
+      }
+
+      <label for="product-category">Category <span aria-hidden="true">*</span></label>
+      <select id="product-category" formControlName="categoryId" required>
+        <option [ngValue]="0" disabled>Select a category</option>
+        @for (category of categories(); track category.categoryId) {
+          <option [ngValue]="category.categoryId">
+            {{ category.categoryName }}{{ category.isActive ? '' : ' (Inactive)' }}
+          </option>
+        }
+      </select>
+      @if (form.controls.categoryId.touched && form.controls.categoryId.invalid) {
+        <p class="field-error">Select a category.</p>
+      }
+      @if (!categoryLoading() && categories().length === 0) {
+        <p class="helper">Create a category before adding a product.</p>
+      }
+
+      <label class="checkbox-label" for="product-active">
+        <input id="product-active" type="checkbox" formControlName="isActive" />
+        Active
+      </label>
+
+      <div class="form-actions">
+        <a class="button secondary" routerLink="/admin/products">Cancel</a>
+        <button class="button primary" type="submit" [disabled]="saving() || categoryLoading()">
+          {{ saving() ? 'Saving…' : productId() === null ? 'Create product' : 'Save changes' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

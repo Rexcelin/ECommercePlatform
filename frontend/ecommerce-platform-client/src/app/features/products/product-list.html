@@ -1,0 +1,78 @@
+<section class="admin-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>Products</h1>
+      <p>Manage products and their category assignments.</p>
+    </div>
+    <a class="button primary" routerLink="/admin/products/add">Add product</a>
+  </div>
+
+  @if (success(); as message) {
+    <p class="notice success" role="status">{{ message }}</p>
+  }
+  @if (error(); as message) {
+    <div class="notice error" role="alert">
+      <span>{{ message }}</span>
+      <button class="button secondary" type="button" (click)="load()">Try again</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="state" role="status">Loading products…</p>
+  } @else if (products().length === 0) {
+    <div class="state empty">
+      <h2>No products yet</h2>
+      <p>Add your first product to the catalog.</p>
+      <a class="button primary" routerLink="/admin/products/add">Add product</a>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Price</th>
+            <th scope="col">Category</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products(); track product.productId) {
+            <tr>
+              <td data-label="Name">
+                <a class="product-name" [routerLink]="['/admin/products', product.productId]">
+                  {{ product.productName }}
+                </a>
+              </td>
+              <td data-label="Description">{{ product.description || '—' }}</td>
+              <td data-label="Price">{{ product.price | number:'1.2-2' }}</td>
+              <td data-label="Category">{{ categoryName(product.categoryId) }}</td>
+              <td data-label="Status">
+                <span class="status" [class.inactive]="!product.isActive">
+                  {{ product.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td class="actions">
+                <a
+                  class="button secondary"
+                  [routerLink]="['/admin/products/edit', product.productId]"
+                  [attr.aria-label]="'Edit ' + product.productName"
+                >Edit</a>
+                <button
+                  class="button danger"
+                  type="button"
+                  [disabled]="deletingId() === product.productId"
+                  (click)="delete(product)"
+                  [attr.aria-label]="'Delete ' + product.productName"
+                >{{ deletingId() === product.productId ? 'Deleting…' : 'Delete' }}</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

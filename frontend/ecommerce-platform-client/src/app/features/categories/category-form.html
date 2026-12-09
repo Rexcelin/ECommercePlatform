@@ -1,0 +1,42 @@
+<section class="admin-page">
+  <a class="back-link" routerLink="/admin/categories">← Back to categories</a>
+  <h1>{{ categoryId() === null ? 'Add category' : 'Edit category' }}</h1>
+
+  @if (error(); as message) {
+    <p class="notice error" role="alert">{{ message }}</p>
+  }
+
+  @if (loading()) {
+    <p class="state" role="status">Loading category…</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <label for="category-name">Category name <span aria-hidden="true">*</span></label>
+      <input id="category-name" type="text" formControlName="categoryName" maxlength="100" required />
+      @if (form.controls.categoryName.touched && form.controls.categoryName.hasError('required')) {
+        <p class="field-error" id="category-name-error">Category name is required.</p>
+      } @else if (form.controls.categoryName.touched && form.controls.categoryName.hasError('pattern')) {
+        <p class="field-error" id="category-name-error">Category name cannot contain only spaces.</p>
+      } @else if (form.controls.categoryName.touched && form.controls.categoryName.hasError('maxlength')) {
+        <p class="field-error" id="category-name-error">Category name must be 100 characters or fewer.</p>
+      }
+
+      <label for="category-description">Description</label>
+      <textarea id="category-description" formControlName="description" rows="4" maxlength="500"></textarea>
+      @if (form.controls.description.touched && form.controls.description.hasError('maxlength')) {
+        <p class="field-error">Description must be 500 characters or fewer.</p>
+      }
+
+      <label class="checkbox-label" for="category-active">
+        <input id="category-active" type="checkbox" formControlName="isActive" />
+        Active
+      </label>
+
+      <div class="form-actions">
+        <a class="button secondary" routerLink="/admin/categories">Cancel</a>
+        <button class="button primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : categoryId() === null ? 'Create category' : 'Save changes' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

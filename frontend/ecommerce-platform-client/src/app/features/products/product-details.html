@@ -1,0 +1,22 @@
+<section class="admin-page">
+  <a class="back-link" routerLink="/admin/products">← Back to products</a>
+  @if (loading()) {
+    <p class="state" role="status">Loading product…</p>
+  } @else if (error(); as message) {
+    <p class="notice error" role="alert">{{ message }}</p>
+  } @else if (product(); as item) {
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Product details</p>
+        <h1>{{ item.productName }}</h1>
+      </div>
+      <a class="button primary" [routerLink]="['/admin/products/edit', item.productId]">Edit product</a>
+    </div>
+    <dl class="details">
+      <div><dt>Description</dt><dd>{{ item.description || 'No description' }}</dd></div>
+      <div><dt>Price</dt><dd>{{ item.price | number:'1.2-2' }}</dd></div>
+      <div><dt>Category</dt><dd>{{ categoryName(item.categoryId) }}</dd></div>
+      <div><dt>Status</dt><dd>{{ item.isActive ? 'Active' : 'Inactive' }}</dd></div>
+    </dl>
+  }
+</section>

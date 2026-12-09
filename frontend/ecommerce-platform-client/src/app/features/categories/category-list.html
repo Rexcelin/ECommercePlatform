@@ -1,0 +1,70 @@
+<section class="admin-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>Categories</h1>
+      <p>Manage the categories used to organize products.</p>
+    </div>
+    <a class="button primary" routerLink="/admin/categories/add">Add category</a>
+  </div>
+
+  @if (success(); as message) {
+    <p class="notice success" role="status">{{ message }}</p>
+  }
+  @if (error(); as message) {
+    <div class="notice error" role="alert">
+      <span>{{ message }}</span>
+      <button class="button secondary" type="button" (click)="load()">Try again</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="state" role="status">Loading categories…</p>
+  } @else if (categories().length === 0) {
+    <div class="state empty">
+      <h2>No categories yet</h2>
+      <p>Create a category before adding products.</p>
+      <a class="button primary" routerLink="/admin/categories/add">Add category</a>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (category of categories(); track category.categoryId) {
+            <tr>
+              <td data-label="Name">{{ category.categoryName }}</td>
+              <td data-label="Description">{{ category.description || '—' }}</td>
+              <td data-label="Status">
+                <span class="status" [class.inactive]="!category.isActive">
+                  {{ category.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td class="actions">
+                <a
+                  class="button secondary"
+                  [routerLink]="['/admin/categories/edit', category.categoryId]"
+                  [attr.aria-label]="'Edit ' + category.categoryName"
+                >Edit</a>
+                <button
+                  class="button danger"
+                  type="button"
+                  [disabled]="deletingId() === category.categoryId"
+                  (click)="delete(category)"
+                  [attr.aria-label]="'Delete ' + category.categoryName"
+                >{{ deletingId() === category.categoryId ? 'Deleting…' : 'Delete' }}</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

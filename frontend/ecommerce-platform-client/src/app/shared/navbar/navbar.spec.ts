@@ -30,5 +30,7 @@ describe('Navbar Component', () => {
     const links = element.querySelectorAll('a');
 
     expect(links.length).toBe(4);
+    expect(element.querySelector('a[routerLink="/admin/products"]')).toBeTruthy();
+    expect(element.querySelector('a[routerLink="/admin/categories"]')).toBeTruthy();
   });
 });
