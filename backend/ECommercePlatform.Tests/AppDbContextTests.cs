@@ -26,7 +26,7 @@ public class AppDbContextTests
 
         var category = new Category
         {
-            Name = "Electronics",
+            CategoryName = "Electronics",
             Description = "Electronic products"
         };
 
@@ -38,7 +38,7 @@ public class AppDbContextTests
             .FirstOrDefaultAsync();
 
         Assert.NotNull(result);
-        Assert.Equal("Electronics", result.Name);
+        Assert.Equal("Electronics", result.CategoryName);
     }
 
     [Fact]
@@ -48,7 +48,7 @@ public class AppDbContextTests
 
         var category = new Category
         {
-            Name = "Electronics"
+            CategoryName = "Electronics"
         };
 
         context.Categories.Add(category);
@@ -57,7 +57,7 @@ public class AppDbContextTests
 
         var product = new Product
         {
-            Name = "Laptop",
+            ProductName = "Laptop",
             SKU = "LAP001",
             Price = 50000,
             StockQuantity = 10,
@@ -72,7 +72,7 @@ public class AppDbContextTests
             .FirstOrDefaultAsync();
 
         Assert.NotNull(result);
-        Assert.Equal("Laptop", result.Name);
+        Assert.Equal("Laptop", result.ProductName);
         Assert.Equal(category.CategoryId, result.CategoryId);
     }
 }

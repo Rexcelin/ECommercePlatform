@@ -25,14 +25,18 @@ public class AppDbContext : DbContext
         {
             entity.HasKey(c => c.CategoryId);
 
-            entity.Property(c => c.Name)
+            entity.Property(c => c.CategoryName)
+                .HasColumnName("Name")
                 .IsRequired()
                 .HasMaxLength(100);
 
             entity.Property(c => c.Description)
                 .HasMaxLength(500);
 
-            entity.HasIndex(c => c.Name)
+            entity.Property(c => c.IsActive)
+                .HasDefaultValue(true);
+
+            entity.HasIndex(c => c.CategoryName)
                 .IsUnique();
         });
 
@@ -41,7 +45,8 @@ public class AppDbContext : DbContext
         {
             entity.HasKey(p => p.ProductId);
 
-            entity.Property(p => p.Name)
+            entity.Property(p => p.ProductName)
+                .HasColumnName("Name")
                 .IsRequired()
                 .HasMaxLength(150);
 
@@ -53,16 +58,19 @@ public class AppDbContext : DbContext
                 .IsUnique();
 
             entity.Property(p => p.Description)
-                .HasMaxLength(1000);
+                .HasMaxLength(500);
 
             entity.Property(p => p.Price)
                 .HasPrecision(18, 2);
+
+            entity.Property(p => p.IsActive)
+                .HasDefaultValue(true);
 
             entity.ToTable(table =>
             {
                 table.HasCheckConstraint(
                     "CK_Products_Price",
-                    "[Price] >= 0");
+                    "[Price] > 0");
 
                 table.HasCheckConstraint(
                     "CK_Products_StockQuantity",
