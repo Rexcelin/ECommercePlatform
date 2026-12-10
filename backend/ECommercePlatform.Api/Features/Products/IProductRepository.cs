@@ -8,6 +8,8 @@ public interface IProductRepository
 
     Task<Product?> GetForUpdateAsync(int id);
 
+    Task<bool> HasCartItemsAsync(int productId);
+
     Task AddAsync(Product product);
 
     Task SaveChangesAsync();

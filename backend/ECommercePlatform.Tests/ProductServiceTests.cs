@@ -157,4 +157,19 @@ public class ProductServiceTests
         Assert.True(result.Succeeded);
         productRepository.Verify(repo => repo.DeleteAsync(product), Times.Once);
     }
+
+    [Fact]
+    public async Task DeleteProductAsync_RejectsProductReferencedByCart()
+    {
+        var product = new Product { ProductId = 5, ProductName = "Desk", Price = 100, CategoryId = 2 };
+        var productRepository = new Mock<IProductRepository>();
+        productRepository.Setup(repo => repo.GetForUpdateAsync(5)).ReturnsAsync(product);
+        productRepository.Setup(repo => repo.HasCartItemsAsync(5)).ReturnsAsync(true);
+        var service = new ProductService(productRepository.Object, new Mock<ICategoryRepository>().Object);
+
+        var result = await service.DeleteProductAsync(5);
+
+        Assert.Equal(OperationError.Conflict, result.Error);
+        productRepository.Verify(repo => repo.DeleteAsync(It.IsAny<Product>()), Times.Never);
+    }
 }

@@ -33,6 +33,11 @@ public sealed class ProductRepository : IProductRepository
             .FirstOrDefaultAsync(product => product.ProductId == id);
     }
 
+    public Task<bool> HasCartItemsAsync(int productId)
+    {
+        return _context.CartItems.AnyAsync(item => item.ProductId == productId);
+    }
+
     public async Task AddAsync(Product product)
     {
         _context.Products.Add(product);

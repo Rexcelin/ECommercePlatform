@@ -113,10 +113,19 @@ public sealed class ProductService : IProductService
             return OperationResult<bool>.Failure(OperationError.NotFound);
         }
 
+        if (await _products.HasCartItemsAsync(id))
+        {
+            return OperationResult<bool>.Failure(OperationError.Conflict);
+        }
+
         try
         {
             await _products.DeleteAsync(product);
             return OperationResult<bool>.Success(true);
+        }
+        catch (DbUpdateException exception) when (SqlServerErrorHelper.IsForeignKeyViolation(exception))
+        {
+            return OperationResult<bool>.Failure(OperationError.Conflict);
         }
         catch (DbUpdateException)
         {
