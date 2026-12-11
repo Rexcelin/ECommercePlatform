@@ -8,6 +8,8 @@
 
   @if (loading()) {
     <p class="state" role="status">Loading category…</p>
+  } @else if (!formReady()) {
+    <p class="state" role="status">The category form is unavailable until the category loads successfully.</p>
   } @else {
     <form [formGroup]="form" (ngSubmit)="save()" novalidate>
       <label for="category-name">Category name <span aria-hidden="true">*</span></label>

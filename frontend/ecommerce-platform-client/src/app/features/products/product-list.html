@@ -64,7 +64,7 @@
                 <button
                   class="button danger"
                   type="button"
-                  [disabled]="deletingId() === product.productId"
+                  [disabled]="deletingId() !== null"
                   (click)="delete(product)"
                   [attr.aria-label]="'Delete ' + product.productName"
                 >{{ deletingId() === product.productId ? 'Deleting…' : 'Delete' }}</button>

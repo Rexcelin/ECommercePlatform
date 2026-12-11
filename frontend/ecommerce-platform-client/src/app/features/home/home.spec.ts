@@ -1,8 +1,10 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 
 import { Home } from './home';
 import { ApiService } from '../../core/services/api';
+import { routes } from '../../app.routes';
 
 describe('Home', () => {
   beforeEach(async () => {
@@ -10,6 +12,7 @@ describe('Home', () => {
       imports: [Home],
 
       providers: [
+        provideRouter(routes),
         {
           provide: ApiService,
           useValue: {

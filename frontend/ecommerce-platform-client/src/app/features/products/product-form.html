@@ -8,12 +8,15 @@
   @if (categoryError(); as message) {
     <p class="notice error" role="alert">
       {{ message }}
+      <button class="button secondary" type="button" (click)="loadCategories()">Try again</button>
       <a routerLink="/admin/categories">Manage categories</a>
     </p>
   }
 
   @if (loading()) {
     <p class="state" role="status">Loading product…</p>
+  } @else if (!formReady()) {
+    <p class="state" role="status">The product form is unavailable until the product loads successfully.</p>
   } @else {
     <form [formGroup]="form" (ngSubmit)="save()" novalidate>
       <label for="product-name">Product name <span aria-hidden="true">*</span></label>
@@ -33,11 +36,21 @@
       }
 
       <label for="product-price">Price <span aria-hidden="true">*</span></label>
-      <input id="product-price" type="number" formControlName="price" min="0.01" step="0.01" required />
+      <input
+        id="product-price"
+        type="number"
+        formControlName="price"
+        min="0.01"
+        max="9999999999999999.99"
+        step="0.01"
+        required
+      />
       @if (form.controls.price.touched && form.controls.price.hasError('required')) {
         <p class="field-error">Price is required.</p>
       } @else if (form.controls.price.touched && form.controls.price.hasError('min')) {
         <p class="field-error">Price must be greater than zero.</p>
+      } @else if (form.controls.price.touched && form.controls.price.hasError('max')) {
+        <p class="field-error">Price exceeds the maximum supported amount.</p>
       }
 
       <label for="product-category">Category <span aria-hidden="true">*</span></label>
@@ -63,7 +76,7 @@
 
       <div class="form-actions">
         <a class="button secondary" routerLink="/admin/products">Cancel</a>
-        <button class="button primary" type="submit" [disabled]="saving() || categoryLoading()">
+        <button class="button primary" type="submit" [disabled]="saving() || categoryLoading() || categoryError() !== null">
           {{ saving() ? 'Saving…' : productId() === null ? 'Create product' : 'Save changes' }}
         </button>
       </div>

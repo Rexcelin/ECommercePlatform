@@ -1,9 +1,22 @@
 <nav class="navbar">
   <a routerLink="/">Home</a>
-
-  <a routerLink="/admin/products">Products</a>
-
-  <a routerLink="/admin/categories">Categories</a>
-
-  <a routerLink="/cart">Cart</a>
+  <a routerLink="/products">Shop</a>
+  @if (auth.hasRole('Customer')) {
+    <a routerLink="/cart">Cart</a>
+    <a routerLink="/orders">My orders</a>
+  }
+  @if (auth.hasRole('Admin')) {
+    <a routerLink="/admin">Admin</a>
+    <a routerLink="/admin/products">Products</a>
+    <a routerLink="/admin/categories">Categories</a>
+    <a routerLink="/admin/orders">Orders</a>
+  }
+  <span class="nav-spacer"></span>
+  @if (auth.isAuthenticated()) {
+    <span class="nav-user">Hi, {{ auth.user()?.name }}</span>
+    <button type="button" class="nav-button" (click)="logout()">Sign out</button>
+  } @else {
+    <a routerLink="/login">Sign in</a>
+    <a routerLink="/register">Create account</a>
+  }
 </nav>

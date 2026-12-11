@@ -30,13 +30,18 @@
   font-weight: 600;
 }
 
-.home button {
+.home-button {
+  display: inline-block;
   padding: 12px 25px;
   background: #183b56;
   color: white;
-  border: none;
   border-radius: 5px;
-  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.home-button:hover {
+  background: #285671;
 }
 
 .connection {

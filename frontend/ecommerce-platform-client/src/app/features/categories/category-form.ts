@@ -19,6 +19,7 @@ export class CategoryForm implements OnInit {
 
   readonly categoryId = signal<number | null>(null);
   readonly loading = signal(false);
+  readonly formReady = signal(false);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
 
@@ -37,6 +38,7 @@ export class CategoryForm implements OnInit {
   ngOnInit(): void {
     const routeId = this.route.snapshot.paramMap.get('id');
     if (routeId === null) {
+      this.formReady.set(true);
       return;
     }
 
@@ -56,6 +58,7 @@ export class CategoryForm implements OnInit {
           isActive: category.isActive,
         });
         this.loading.set(false);
+        this.formReady.set(true);
       },
       error: (error: unknown) => {
         this.error.set(getApiErrorMessage(error, 'Could not load the category.'));
@@ -66,7 +69,7 @@ export class CategoryForm implements OnInit {
 
   save(): void {
     this.form.markAllAsTouched();
-    if (this.form.invalid || this.loading() || this.saving()) {
+    if (this.form.invalid || !this.formReady() || this.loading() || this.saving()) {
       return;
     }
 

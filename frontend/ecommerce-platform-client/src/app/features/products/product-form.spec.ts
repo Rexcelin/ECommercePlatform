@@ -53,6 +53,12 @@ describe('ProductForm', () => {
     expect(control.valid).toBe(true);
   });
 
+  it('rejects a price above the backend-supported maximum', () => {
+    const control = fixture.componentInstance.form.controls.price;
+    control.setValue(100000000000000000);
+    expect(control.hasError('max')).toBe(true);
+  });
+
   it('requires a category selection', () => {
     const control = fixture.componentInstance.form.controls.categoryId;
     expect(control.hasError('min')).toBe(true);

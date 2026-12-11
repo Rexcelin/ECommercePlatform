@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { Navbar } from './navbar';
 
@@ -10,7 +11,7 @@ describe('Navbar Component', () => {
     await TestBed.configureTestingModule({
       imports: [Navbar],
 
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideHttpClient()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Navbar);
@@ -30,7 +31,7 @@ describe('Navbar Component', () => {
     const links = element.querySelectorAll('a');
 
     expect(links.length).toBe(4);
-    expect(element.querySelector('a[routerLink="/admin/products"]')).toBeTruthy();
-    expect(element.querySelector('a[routerLink="/admin/categories"]')).toBeTruthy();
+    expect(element.querySelector('a[routerLink="/products"]')).toBeTruthy();
+    expect(element.querySelector('a[routerLink="/login"]')).toBeTruthy();
   });
 });

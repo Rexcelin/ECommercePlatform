@@ -25,6 +25,7 @@ export class ProductForm implements OnInit {
   readonly categoryError = signal<string | null>(null);
   readonly productId = signal<number | null>(null);
   readonly loading = signal(false);
+  readonly formReady = signal(false);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
 
@@ -39,7 +40,7 @@ export class ProductForm implements OnInit {
     }),
     price: new FormControl(0, {
       nonNullable: true,
-      validators: [Validators.required, Validators.min(0.01)],
+      validators: [Validators.required, Validators.min(0.01), Validators.max(9999999999999999.99)],
     }),
     categoryId: new FormControl(0, {
       nonNullable: true,
@@ -49,19 +50,11 @@ export class ProductForm implements OnInit {
   });
 
   ngOnInit(): void {
-    this.categoryService.getAll().subscribe({
-      next: (categories) => {
-        this.categories.set(categories);
-        this.categoryLoading.set(false);
-      },
-      error: (error: unknown) => {
-        this.categoryError.set(getApiErrorMessage(error, 'Could not load categories.'));
-        this.categoryLoading.set(false);
-      },
-    });
+    this.loadCategories();
 
     const routeId = this.route.snapshot.paramMap.get('id');
     if (routeId === null) {
+      this.formReady.set(true);
       return;
     }
 
@@ -83,6 +76,7 @@ export class ProductForm implements OnInit {
           isActive: product.isActive,
         });
         this.loading.set(false);
+        this.formReady.set(true);
       },
       error: (error: unknown) => {
         this.error.set(getApiErrorMessage(error, 'Could not load the product.'));
@@ -91,12 +85,29 @@ export class ProductForm implements OnInit {
     });
   }
 
+  loadCategories(): void {
+    this.categoryLoading.set(true);
+    this.categoryError.set(null);
+    this.categoryService.getAll().subscribe({
+      next: (categories) => {
+        this.categories.set(categories);
+        this.categoryLoading.set(false);
+      },
+      error: (error: unknown) => {
+        this.categoryError.set(getApiErrorMessage(error, 'Could not load categories.'));
+        this.categoryLoading.set(false);
+      },
+    });
+  }
+
   save(): void {
     this.form.markAllAsTouched();
     if (
       this.form.invalid
+      || !this.formReady()
       || this.loading()
       || this.categoryLoading()
+      || this.categoryError() !== null
       || this.saving()
     ) {
       return;
